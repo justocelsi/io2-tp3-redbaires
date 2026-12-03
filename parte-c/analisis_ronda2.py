@@ -115,20 +115,27 @@ def figuras(tabla):
             ha="right", va="top", fontsize=8, color="#555555")
     fig.tight_layout(); fig.savefig("figuras/c3_costo_combinaciones.png", dpi=200); plt.close(fig)
 
-    fig, ax = plt.subplots(figsize=(7.5, 5))
-    ax.errorbar(t.perdidas, t.nocivas, xerr=t.ic_perdidas, yerr=t.ic_nocivas, fmt="o",
+    # Figura 4. Cada etiqueta va en una posición fija, con una línea guía al punto, para que ninguna se
+    # superponga: fricción + degradación y 2 mod. + fricción + degradación caen casi en el mismo lugar.
+    fig, ax = plt.subplots(figsize=(10, 6.4))
+    ax.errorbar(t.perdidas, t.nocivas, xerr=t.ic_perdidas, yerr=t.ic_nocivas, fmt="o", ms=7,
                 color="#2f5d8a", ecolor="#2f5d8a")
-    desvio = {"dg": (6, 4), "c2+dg": (6, -10), "c2+fr+cl": (-6, -12), "fr+dg": (6, 4), "c2+fr+dg": (6, -10),
-              "fr": (6, 4), "c2+fr": (6, -10)}
+    lugar = {"hoy": (1.2, 992, "left"), "c2": (2.5, 956, "left"), "c2+cl": (0.4, 858, "left"),
+             "fr": (11.0, 912, "right"), "c2+fr": (11.3, 882, "right"), "dg": (12.8, 856, "right"),
+             "c2+fr+cl": (9.6, 838, "right"), "c2+dg": (13.2, 815, "right"), "c2+dg+cl": (10.8, 760, "right"),
+             "fr+dg": (24.0, 803, "left"), "c2+fr+dg": (24.0, 774, "left"), "c2+fr+dg+cl": (22.6, 736, "left")}
     for _, r in t.iterrows():
-        dx, dy = desvio.get(r.combo, (6, 4))
-        ax.annotate(r.et, (r.perdidas, r.nocivas), fontsize=8, xytext=(dx, dy), textcoords="offset points",
-                    ha="right" if dx < 0 else "left")
-    ax.axvline(TOPE * 100, ls="--", color="#b8483b"); ax.text(TOPE * 100 + 0.3, t.nocivas.max(), "tope 15 %", color="#b8483b", fontsize=8)
-    ax.set_xlim(-4, 34)
-    ax.set_xlabel("Impresiones legítimas perdidas (% de las de hoy)"); ax.set_ylabel("Impresiones nocivas por mes (millones)")
-    ax.text(0.01, 0.02, "2 mod. = 2 moderadores · clasif. = clasificador 95/90", transform=ax.transAxes,
-            ha="left", va="bottom", fontsize=8, color="#555555")
+        x, y, ha = lugar.get(r.combo, (r.perdidas + 0.8, r.nocivas + 4, "left"))
+        ax.annotate(r.et, (r.perdidas, r.nocivas), xytext=(x, y), textcoords="data", fontsize=11, ha=ha, va="center",
+                    arrowprops=dict(arrowstyle="-", color="#9a9a9a", lw=0.7, shrinkA=2, shrinkB=5))
+    ax.axvline(TOPE * 100, ls="--", color="#b8483b")
+    ax.text(TOPE * 100 + 0.3, t.nocivas.max() + 8, "tope 15 %", color="#b8483b", fontsize=11)
+    ax.set_xlim(-4, 41); ax.set_ylim(t.nocivas.min() - 25, t.nocivas.max() + 25)
+    ax.tick_params(labelsize=11)
+    ax.set_xlabel("Impresiones legítimas perdidas (% de las de hoy)", fontsize=12)
+    ax.set_ylabel("Impresiones nocivas por mes (millones)", fontsize=12)
+    ax.text(0.99, 0.98, "2 mod. = 2 moderadores · clasif. = clasificador 95/90", transform=ax.transAxes,
+            ha="right", va="top", fontsize=10, color="#555555")
     fig.tight_layout(); fig.savefig("figuras/c4_nocivas_vs_legitimas.png", dpi=200); plt.close(fig)
 
 if __name__ == "__main__":

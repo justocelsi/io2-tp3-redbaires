@@ -1,6 +1,5 @@
 """Cuentas grandes (12/11): impresiones legítimas por tipo de la cuenta que origina la publicación, para 2 moderadores + clasificador 95/90 solo, con degradación y con fricción. 16 réplicas, mismas semillas. Uso, desde parte-c/: ../.venv/bin/python cuentas_grandes.py 16"""
 import json, os, sys, time
-import multiprocessing as mp
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, pandas as pd
 celdas = json.load(open("simulador.ipynb"))["cells"]
@@ -54,8 +53,7 @@ if __name__ == "__main__":
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 16
     if not os.path.exists("resultados/cuentas_grandes.csv"):
         t0 = time.time()
-        with mp.get_context("fork").Pool(8) as pool:
-            filas = pool.map(uno, [(a, s) for s in range(100, 100 + n) for a in PAL], chunksize=1)
+        filas = mapear(uno, [(a, s) for s in range(100, 100 + n) for a in PAL])     # PROCESOS de simulador.ipynb
         pd.DataFrame(filas).to_csv("resultados/cuentas_grandes.csv", index=False)
         print("simulado en", round(time.time() - t0), "s")
     print(resumen().to_string(index=False))

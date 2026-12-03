@@ -1,0 +1,9 @@
+2026-12-03 21:50:53 escala_55.5: 40 réplicas nuevas en 341 s, controles fallidos: 0
+2026-12-03 21:56:50 escala_56.0: 40 réplicas nuevas en 358 s, controles fallidos: 0
+# Regla fijada el 3/12 a las 22:00 UTC, con 55.5 y 56.0 terminadas y antes de ver 56.5, 57.0 y 57.3:
+# se mantiene 57.3 si 139 min cae en el IC 95 % de la mediana de las latencias medianas mensuales con 1 moderador
+# (73 réplicas de la ronda 2) y si los meses desbordados no cambian la comparación entre finalistas. Se cambia
+# a la escala cuya mediana quede más cerca de 139 si alguna de las dos condiciones falla.
+2026-12-03 22:02:50 escala_56.5: 40 réplicas nuevas en 359 s, controles fallidos: 0
+2026-12-03 22:08:49 escala_57.0: 40 réplicas nuevas en 360 s, controles fallidos: 0
+2026-12-03 22:14:52 escala_57.3: 40 réplicas nuevas en 363 s, controles fallidos: 0
