@@ -18,6 +18,22 @@ Todo sale de dos scripts nuevos, que se corren desde `parte-c/`:
 La recomendación entregada es 2 moderadores + clasificador 95/90 + degradación 0,3, con 11,7 % de
 impresiones legítimas perdidas y un costo de 5.114 ± 18 miles de USD por mes (ronda 2, 73 réplicas).
 
+## Resumen
+
+| # | Corrección | Estado | Cambia la recomendación |
+|---|---|---|---|
+| 1 y 10 | Intensidades intermedias y optimización con el tope como restricción | hecha: 7 intensidades nuevas, 0,40 y 0,42 con 73 réplicas | sí: degradación 0,40 en lugar de 0,3, 96 miles de USD por mes más barata |
+| 2 | Por qué los efectos no se suman | hecha, con la descomposición del costo | no |
+| 3 | Comparación con el a priori de la parte A | hecha | no |
+| 4 | Volumen ×1,1 y nombres de escenarios | hecha, 73 réplicas | con volumen alto la 0,40 pasa el tope contra una base colapsada; lo decide el grupo |
+| 5 | Sensibilidad con N = 73 | 4 de 8 condiciones terminadas; las otras 4 siguen corriendo | la combinación se mantiene; la degradación 0,40 pasa el tope en las 4 condiciones adversas terminadas |
+| 6 | Gráficos de evolución, peor episodio y percentiles | hecha, 30 réplicas, dos figuras | no |
+| 7 | Calibración con más réplicas | hecha, 40 réplicas en 5 escalas: se mantiene 57,3 | no; queda una limitación declarada |
+| 8 | Cascadas grandes y fricción | hecha, sin corrida nueva | no |
+| 9 | Código en Windows | hecha y verificada | no |
+| 10 | Efectos factoriales | hecha, con las 73 réplicas de la ronda 2 | no |
+| 11 | Informe | figura 4 rehecha; índice y negritas, pendientes en el Google Doc | no |
+
 ## 1 y 10 (optimización). Intensidades intermedias sobre la combinación finalista, con el tope como restricción
 
 Qué se hizo: un experimento de optimización sobre 2 moderadores + clasificador 95/90. El objetivo es el
@@ -108,65 +124,6 @@ Texto propuesto para la recomendación (sección 1 y 3.4), si el grupo elige 0,4
 Cambia la recomendación: sí, en la intensidad. La combinación es la misma; la degradación pasa de 0,3 a
 0,40 y el ahorro contra hoy, de 771 a 867 miles de USD por mes.
 
-## 4. Un escenario con más volumen, y nombres distintos para los dos «conservador»
-
-Qué se hizo: se corrió el volumen ×1,1, simétrico al ×0,9, con 73 réplicas, para hoy, la recomendada de la
-entrega (degradación 0,3), la nueva (degradación 0,40) y 2 mod. + fricción + clasif.
-(`correcciones_final.py volumen`, `resultados/final/sensibilidad/volumen_1.1/`). 2 mod. + clasif. sin
-tercera palanca no se corrió, porque nunca estuvo cerca de las primeras.
-
-| Volumen ×1,1, 73 réplicas | Costo (miles USD/mes) | Legítimas perdidas | Latencia mediana (min) | Peor episodio: cola máxima (máximo de las réplicas) |
-|---|---|---|---|---|
-| Hoy | 6.881 ± 25 | — | 1.880 | 8.672 |
-| 2 mod. + clasif. + degradación 0,40 | 5.557 ± 17 | 16,2 % ± 0,1 (fuera del tope) | 91,6 | 259 |
-| 2 mod. + clasif. + degradación 0,3 | 5.665 ± 17 | 13,7 % ± 0,1 | 91,8 | 288 |
-| 2 mod. + clasif. + fricción | 5.692 ± 19 | 12,6 % ± 0,1 | 92,3 | 326 |
-
-La degradación 0,3 le gana a la fricción por 26,3 ± 6,8 miles de USD por mes (73 réplicas apareadas,
-contra 21,3 ± 6,3 en la base).
-
-Lo que muestra:
-
-- Con un 10 % más de volumen, un moderador colapsa en todos los meses: la latencia mediana pasa a 1.880
-  minutos (31 horas), la cola promedio a 3.280 ítems y el costo de hoy sube de 5.885 a 6.881 miles de USD
-  por mes. Es lo que la evaluación a priori de la parte A anticipaba con un 5 % más.
-- Con dos moderadores no pasa nada parecido: la latencia queda en el piso y la cola máxima del peor
-  episodio, en 259 a 326 ítems.
-- La degradación 0,40 pasa el tope, con 16,2 % de legítimas perdidas. Pero ese salto viene casi entero de la
-  base de comparación y no de la alternativa. Con el volumen ×1,1, las impresiones legítimas de las tres
-  alternativas crecen exactamente ×1,10, y las de hoy crecen ×1,125: con la cola colapsada, el contenido
-  legítimo marcado por error se baja mucho más tarde y se sirve más. Las legítimas perdidas se miden contra
-  hoy, así que una base colapsada las infla en todas las alternativas: la degradación 0,3 pasa de 11,7 % a
-  13,7 % por la misma razón. Si hoy creciera ×1,10 como las demás, la degradación 0,40 perdería el 14,5 %.
-
-Nombres. La consigna pide «al menos un escenario conservador, uno intermedio y uno pesimista». Se
-propone dejar esos tres nombres sólo para el costo de la impresión nociva (tabla 8: 0,0011, 0,0059 y 0,098
-USD), que es la decisión 10 del grupo, y nombrar las condiciones de volumen y de campañas por lo que
-mueven:
-
-| Hoy en el informe | Propuesto |
-|---|---|
-| Volumen ×0,9 (conservador) | Volumen bajo (×0,9) |
-| (no estaba) | Volumen alto (×1,1) |
-| Campañas con R 0,99 (pesimista) | Campañas más fuertes (R medio 0,99) |
-| Costo de la impresión nociva: conservador, intermedio, pesimista | sin cambios |
-
-Texto propuesto (reemplaza la oración «Dos son escenarios: un volumen 10 % menor (conservador) y campañas
-coordinadas con un R medio de 0,99 (pesimista)» de la sección 3.3):
-
-> Tres de las condiciones mueven la carga del sistema: un volumen un 10 % menor, uno un 10 % mayor y campañas
-> coordinadas más fuertes, con un R medio de 0,99. Los nombres conservador, intermedio y pesimista se reservan
-> para el costo de la impresión nociva (tabla 8). Con el volumen alto, un solo moderador colapsa: la latencia
-> mediana de la situación actual pasa a 31 horas y la cola, a 3.280 ítems en promedio. Las alternativas con
-> dos moderadores mantienen la latencia en el piso de 90 minutos. La más barata dentro del tope sigue siendo
-> 2 moderadores + clasificador + degradación, y le gana a la fricción por 26 miles de USD por mes.
-
-Cambia la recomendación: depende de cómo se lea el tope (ver al final, «Lo que tiene que decidir el
-grupo»). Con el tope medido contra la situación actual en la misma condición, como en la entrega, con
-volumen alto la degradación 0,40 queda afuera y gana la 0,3.
-
-<!-- SECCIONES -->
-
 ## 2. Por qué los efectos de las palancas no se suman
 
 Qué se hizo: se descompuso el costo total de cada alternativa en sus partes, con las 73 réplicas de la
@@ -254,6 +211,125 @@ Texto propuesto (puede ir como tabla en el anexo, con este párrafo en el cuerpo
 > porque el daño se concentra en las cuentas grandes.
 
 Cambia la recomendación: no.
+
+## 4. Un escenario con más volumen, y nombres distintos para los dos «conservador»
+
+Qué se hizo: se corrió el volumen ×1,1, simétrico al ×0,9, con 73 réplicas, para hoy, la recomendada de la
+entrega (degradación 0,3), la nueva (degradación 0,40) y 2 mod. + fricción + clasif.
+(`correcciones_final.py volumen`, `resultados/final/sensibilidad/volumen_1.1/`). 2 mod. + clasif. sin
+tercera palanca no se corrió, porque nunca estuvo cerca de las primeras.
+
+| Volumen ×1,1, 73 réplicas | Costo (miles USD/mes) | Legítimas perdidas | Latencia mediana (min) | Peor episodio: cola máxima (máximo de las réplicas) |
+|---|---|---|---|---|
+| Hoy | 6.881 ± 25 | — | 1.880 | 8.672 |
+| 2 mod. + clasif. + degradación 0,40 | 5.557 ± 17 | 16,2 % ± 0,1 (fuera del tope) | 91,6 | 259 |
+| 2 mod. + clasif. + degradación 0,3 | 5.665 ± 17 | 13,7 % ± 0,1 | 91,8 | 288 |
+| 2 mod. + clasif. + fricción | 5.692 ± 19 | 12,6 % ± 0,1 | 92,3 | 326 |
+
+La degradación 0,3 le gana a la fricción por 26,3 ± 6,8 miles de USD por mes (73 réplicas apareadas,
+contra 21,3 ± 6,3 en la base).
+
+Lo que muestra:
+
+- Con un 10 % más de volumen, un moderador colapsa en todos los meses: la latencia mediana pasa a 1.880
+  minutos (31 horas), la cola promedio a 3.280 ítems y el costo de hoy sube de 5.885 a 6.881 miles de USD
+  por mes. Es lo que la evaluación a priori de la parte A anticipaba con un 5 % más.
+- Con dos moderadores no pasa nada parecido: la latencia queda en el piso y la cola máxima del peor
+  episodio, en 259 a 326 ítems.
+- La degradación 0,40 pasa el tope, con 16,2 % de legítimas perdidas. Pero ese salto viene casi entero de la
+  base de comparación y no de la alternativa. Con el volumen ×1,1, las impresiones legítimas de las tres
+  alternativas crecen exactamente ×1,10, y las de hoy crecen ×1,125: con la cola colapsada, el contenido
+  legítimo marcado por error se baja mucho más tarde y se sirve más. Las legítimas perdidas se miden contra
+  hoy, así que una base colapsada las infla en todas las alternativas: la degradación 0,3 pasa de 11,7 % a
+  13,7 % por la misma razón. Si hoy creciera ×1,10 como las demás, la degradación 0,40 perdería el 14,5 %.
+
+Nombres. La consigna pide «al menos un escenario conservador, uno intermedio y uno pesimista». Se
+propone dejar esos tres nombres sólo para el costo de la impresión nociva (tabla 8: 0,0011, 0,0059 y 0,098
+USD), que es la decisión 10 del grupo, y nombrar las condiciones de volumen y de campañas por lo que
+mueven:
+
+| Hoy en el informe | Propuesto |
+|---|---|
+| Volumen ×0,9 (conservador) | Volumen bajo (×0,9) |
+| (no estaba) | Volumen alto (×1,1) |
+| Campañas con R 0,99 (pesimista) | Campañas más fuertes (R medio 0,99) |
+| Costo de la impresión nociva: conservador, intermedio, pesimista | sin cambios |
+
+Texto propuesto (reemplaza la oración «Dos son escenarios: un volumen 10 % menor (conservador) y campañas
+coordinadas con un R medio de 0,99 (pesimista)» de la sección 3.3):
+
+> Tres de las condiciones mueven la carga del sistema: un volumen un 10 % menor, uno un 10 % mayor y campañas
+> coordinadas más fuertes, con un R medio de 0,99. Los nombres conservador, intermedio y pesimista se reservan
+> para el costo de la impresión nociva (tabla 8). Con el volumen alto, un solo moderador colapsa: la latencia
+> mediana de la situación actual pasa a 31 horas y la cola, a 3.280 ítems en promedio. Las alternativas con
+> dos moderadores mantienen la latencia en el piso de 90 minutos. La más barata dentro del tope sigue siendo
+> 2 moderadores + clasificador + degradación, y le gana a la fricción por 26 miles de USD por mes.
+
+Cambia la recomendación: depende de cómo se lea el tope (ver al final, «Lo que tiene que decidir el
+grupo»). Con el tope medido contra la situación actual en la misma condición, como en la entrega, con
+volumen alto la degradación 0,40 queda afuera y gana la 0,3.
+
+## 5. La sensibilidad con N = 73
+
+Qué se hizo: las condiciones de la tabla 10 se están volviendo a correr con 73 réplicas. A las 30 de la
+entrega (semillas 100 a 129, que se copian de `resultados/sensibilidad/` sin tocar los originales) se suman
+las semillas 130 a 172 de hoy, de la degradación 0,3 y de la fricción, y la degradación 0,40 se corre con
+las 73. 2 mod. + clasif. sin tercera palanca queda con las 30 de la entrega, porque nunca estuvo cerca de
+las primeras. Las condiciones van en orden de cuánto pueden mover la decisión: primero la del empate
+(remoción ×0,5), después la que cambia la ganadora (revisión de 40 s) y la que más sube las legítimas
+perdidas (campañas) (`correcciones_final.py sensibilidad`, `analisis_final.py sensibilidad`,
+`resultados/final/sensibilidad_resumen.csv` y `sensibilidad_pares.csv`).
+
+Estado al cerrar este archivo (jueves 3/12, 22:50 de Argentina): terminaron la base, el volumen alto
+(corrección 4), la remoción ×0,5, la revisión de 40 s y las campañas. Siguen corriendo, en este orden,
+volumen bajo, remoción ×1,5, revisión de 10 s y demora en mezcla; terminan cerca de la 1 de la madrugada del
+viernes 4/12. Para completar la tabla, desde `parte-c/`: `../.venv/bin/python analisis_final.py
+sensibilidad`. Mientras tanto, para esas cuatro va el número de la entrega, con 30 réplicas.
+
+Diferencias apareadas de costo en miles de USD por mes, IC 95 % sin corrección; legítimas perdidas de la
+degradación 0,40, media ± IC:
+
+| Condición | Fricción − degradación 0,3, con 30 (entrega) | Fricción − degradación 0,3, con 73 | Degradación 0,40: legítimas perdidas | Más barata dentro del tope |
+|---|---|---|---|---|
+| Base | 20,7 ± 9,5 | 21,3 ± 6,3 | 14,3 % ± 0,1 | degradación 0,40 |
+| Volumen alto (×1,1), nueva | — | 26,3 ± 6,8 | 16,2 % ± 0,1, fuera | degradación 0,3 |
+| Remoción ×0,5 | 7,3 ± 10,1 | 7,2 ± 7,4, empate | 15,2 % ± 0,1, fuera | degradación 0,3 o fricción (empatan) |
+| Revisión de 40 s | −112,3 ± 12,1 | −114,6 ± 8,4 | 15,8 % ± 0,1, fuera | fricción |
+| Campañas más fuertes (R 0,99) | 37,8 ± 10,7 | 37,4 ± 6,6 | 16,2 % ± 0,2, fuera | degradación 0,3 |
+| Volumen bajo (×0,9) | 14,1 ± 8,1 | corriendo | corriendo | degradación 0,3 (con 30) |
+| Remoción ×1,5 | 23,8 ± 8,4 | corriendo | corriendo | degradación 0,3 (con 30) |
+| Revisión de 10 s | 19,1 ± 9,2 | corriendo | corriendo | degradación 0,3 (con 30) |
+| Demora entre generaciones en mezcla | 23,7 ± 9,4 | corriendo | corriendo | degradación 0,3 (con 30) |
+
+Lo que muestra:
+
+- Con 73 réplicas el empate de la remoción ×0,5 se mantiene: el intervalo se achica de ±10,1 a ±7,4, pero
+  sigue tocando el cero. No se debía a las pocas réplicas. Con la mitad de remoción, la fricción y la
+  degradación cuestan lo mismo.
+- Con revisión de 40 segundos se confirma el cambio de ganadora: la fricción le gana a la degradación 0,3 por
+  114,6 ± 8,4. En esa condición tampoco alcanzan dos moderadores: la latencia mediana pasa de 7.000 minutos
+  en las tres alternativas.
+- La degradación 0,40 pasa el tope en todas las condiciones adversas que terminaron, por entre 0,2 y 1,2
+  puntos. En todas, buena parte de la suba viene de la base: la situación actual colapsa o baja menos
+  contenido legítimo por error, y sus impresiones legítimas crecen más que las de las alternativas (×1,125
+  contra ×1,10 con volumen alto; ×1,049 contra ×1,025 con campañas; ×1,026 contra ×1,007 con revisión de
+  40 s; ×1,015 contra ×1,004 con remoción ×0,5). La degradación 0,3 queda dentro del tope en todas.
+
+Texto propuesto (reemplaza el título y el párrafo de la tabla 10):
+
+> Tabla 10. Alternativa más barata dentro del tope en cada condición, con 73 réplicas.
+>
+> Con 73 réplicas, la degradación sigue ganándole a la fricción en las condiciones base, con volumen alto y
+> con campañas más fuertes. Con la remoción a la mitad, la diferencia, 7,2 ± 7,4
+> miles de USD por mes, sigue conteniendo el cero: el empate no se debía a las pocas réplicas. Con una
+> revisión de 40 segundos por ítem cambia el orden: la fricción cuesta 114,6 miles de USD menos por mes. La
+> intensidad de la degradación que conviene depende de la condición: 0,40 es la más barata dentro del tope
+> en el caso base, pero en las condiciones adversas pierde entre el 15,2 % y el 16,2 % de las impresiones
+> legítimas, mientras que 0,3 queda siempre dentro.
+
+Cambia la recomendación: refuerza que la combinación es la correcta y que la intensidad tiene que quedar
+por debajo de 0,40 si se quiere que la recomendación aguante las condiciones adversas. Ver «Lo que tiene
+que decidir el grupo».
 
 ## 6. Gráficos de la evolución de las variables de referencia y de estado
 
@@ -554,3 +630,33 @@ después del clasificador, con el mismo efecto que la fricción pero evitando m�
     negrita sólo en la recomendación del recuadro inicial.
   - Reemplazar la figura 4 por la nueva.
   - Cambiar los nombres de los escenarios como dice la corrección 4.
+
+## Lo que tiene que decidir el grupo
+
+1. La intensidad de la degradación. 0,40 ahorra 96 miles de USD por mes contra la 0,3 y deja 0,7 puntos de
+   margen hasta el tope; 0,42 ahorra 113 y deja 0,3; 0,3 deja 3,3 puntos y es la única que entra en el tope
+   en todas las condiciones que terminaron (ver correcciones 4 y 5). Una forma de presentarlo: la intensidad
+   es una perilla, 0,40 con la carga de hoy y 0,3 si sube el volumen, la carga de revisión o las campañas.
+2. Contra qué se mide el tope cuando la situación actual colapsa. Con volumen ×1,1 un moderador no da abasto,
+   hoy sirve más contenido legítimo (lo baja tarde) y eso infla las legítimas perdidas de todas las
+   alternativas. Medido como en la entrega, la 0,40 pasa el tope; medido contra hoy escalado igual que las
+   alternativas, no.
+3. Si se acepta mantener la escala 57,3 con la limitación declarada (corrección 7). Cambiarla a 57 no arregla
+   la inestabilidad y obliga a correr todo de nuevo.
+4. Los nombres de las condiciones (corrección 4).
+5. Qué textos de este archivo entran al informe y quién los redacta. Están escritos para pegar, en tercera
+   persona y sin negritas, pero la regla del grupo es que la recomendación y las conclusiones son suyas.
+
+## Pendientes
+
+- El Google Doc del informe no se tocó: falta el índice, sacar las negritas del medio del texto, reemplazar
+  la figura 4, sumar las figuras nuevas (calibración, intensidad, evolución) y los textos de cada corrección,
+  y actualizar la recomendación si el grupo elige 0,40.
+- Los CSV de resultados están en `.gitignore`, como los de las rondas de la entrega: quedan sólo en esta
+  máquina, en `resultados/final/`. En el repo están el código, los logs, las figuras y este archivo.
+  Reproducir todo lleva unas cinco horas con 8 procesos (`experimentos.ipynb`, última celda).
+- La rama `correcciones-final` no está pusheada.
+- La sensibilidad con N = 73 de volumen bajo, remoción ×1,5, revisión de 10 s y demora en mezcla sigue
+  corriendo en esta máquina (termina cerca de la 1 del viernes 4/12). Después: `../.venv/bin/python
+  analisis_final.py sensibilidad` y completar la tabla de la corrección 5. La cola de corridas no está en
+  el repo; si se corta, se relanza con `../.venv/bin/python correcciones_final.py sensibilidad 8` y retoma.
