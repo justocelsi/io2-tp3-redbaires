@@ -26,7 +26,7 @@ impresiones legítimas perdidas y un costo de 5.114 ± 18 miles de USD por mes (
 | 2 | Por qué los efectos no se suman | hecha, con la descomposición del costo | no |
 | 3 | Comparación con el a priori de la parte A | hecha | no |
 | 4 | Volumen ×1,1 y nombres de escenarios | hecha, 73 réplicas | con volumen alto la 0,40 pasa el tope contra una base colapsada; lo decide el grupo |
-| 5 | Sensibilidad con N = 73 | 4 de 8 condiciones terminadas; las otras 4 siguen corriendo | la combinación se mantiene; la degradación 0,40 pasa el tope en las 4 condiciones adversas terminadas |
+| 5 | Sensibilidad con N = 73 | hecha: las 8 condiciones con 73 réplicas | la combinación se mantiene; la degradación 0,40 entra en el tope en las 4 condiciones favorables y lo pasa en las 4 adversas; la 0,3 entra en todas |
 | 6 | Gráficos de evolución, peor episodio y percentiles | hecha, 30 réplicas, dos figuras | no |
 | 7 | Calibración con más réplicas | hecha, 40 réplicas en 5 escalas: se mantiene 57,3 | no; queda una limitación declarada |
 | 8 | Cascadas grandes y fricción | hecha, sin corrida nueva | no |
@@ -280,11 +280,9 @@ las primeras. Las condiciones van en orden de cuánto pueden mover la decisión:
 perdidas (campañas) (`correcciones_final.py sensibilidad`, `analisis_final.py sensibilidad`,
 `resultados/final/sensibilidad_resumen.csv` y `sensibilidad_pares.csv`).
 
-Estado al cerrar este archivo (jueves 3/12, 22:50 de Argentina): terminaron la base, el volumen alto
-(corrección 4), la remoción ×0,5, la revisión de 40 s y las campañas. Siguen corriendo, en este orden,
-volumen bajo, remoción ×1,5, revisión de 10 s y demora en mezcla; terminan cerca de la 1 de la madrugada del
-viernes 4/12. Para completar la tabla, desde `parte-c/`: `../.venv/bin/python analisis_final.py
-sensibilidad`. Mientras tanto, para esas cuatro va el número de la entrega, con 30 réplicas.
+Las ocho condiciones terminaron la madrugada del viernes 4/12 (la última, demora en mezcla, a las 03:43),
+sin controles fallidos. La tabla se completó el sábado 5/12 con `../.venv/bin/python analisis_final.py
+sensibilidad`.
 
 Diferencias apareadas de costo en miles de USD por mes, IC 95 % sin corrección; legítimas perdidas de la
 degradación 0,40, media ± IC:
@@ -296,10 +294,10 @@ degradación 0,40, media ± IC:
 | Remoción ×0,5 | 7,3 ± 10,1 | 7,2 ± 7,4, empate | 15,2 % ± 0,1, fuera | degradación 0,3 o fricción (empatan) |
 | Revisión de 40 s | −112,3 ± 12,1 | −114,6 ± 8,4 | 15,8 % ± 0,1, fuera | fricción |
 | Campañas más fuertes (R 0,99) | 37,8 ± 10,7 | 37,4 ± 6,6 | 16,2 % ± 0,2, fuera | degradación 0,3 |
-| Volumen bajo (×0,9) | 14,1 ± 8,1 | corriendo | corriendo | degradación 0,3 (con 30) |
-| Remoción ×1,5 | 23,8 ± 8,4 | corriendo | corriendo | degradación 0,3 (con 30) |
-| Revisión de 10 s | 19,1 ± 9,2 | corriendo | corriendo | degradación 0,3 (con 30) |
-| Demora entre generaciones en mezcla | 23,7 ± 9,4 | corriendo | corriendo | degradación 0,3 (con 30) |
+| Volumen bajo (×0,9) | 14,1 ± 8,1 | 17,1 ± 5,8 | 13,5 % ± 0,1 | degradación 0,40 |
+| Remoción ×1,5 | 23,8 ± 8,4 | 22,6 ± 5,8 | 13,4 % ± 0,2 | degradación 0,40 |
+| Revisión de 10 s | 19,1 ± 9,2 | 19,6 ± 6,1 | 13,2 % ± 0,1 | degradación 0,40 |
+| Demora entre generaciones en mezcla | 23,7 ± 9,4 | 25,2 ± 6,2 | 14,6 % ± 0,1 | degradación 0,40 |
 
 Lo que muestra:
 
@@ -309,8 +307,12 @@ Lo que muestra:
 - Con revisión de 40 segundos se confirma el cambio de ganadora: la fricción le gana a la degradación 0,3 por
   114,6 ± 8,4. En esa condición tampoco alcanzan dos moderadores: la latencia mediana pasa de 7.000 minutos
   en las tres alternativas.
-- La degradación 0,40 pasa el tope en todas las condiciones adversas que terminaron, por entre 0,2 y 1,2
-  puntos. En todas, buena parte de la suba viene de la base: la situación actual colapsa o baja menos
+- En las cuatro condiciones que alivian el sistema o no lo cargan (volumen bajo, remoción ×1,5, revisión de
+  10 s y demora en mezcla) la degradación 0,40 entra en el tope, con entre 0,4 y 1,8 puntos de margen, y es la
+  más barata: le gana a la 0,3 por entre 86,2 y 97,1 miles de USD por mes y a la fricción por entre 103,3 y
+  122,4. La degradación 0,3 le gana a la fricción en las ocho condiciones salvo la revisión de 40 s.
+- La degradación 0,40 pasa el tope en las cuatro condiciones adversas (volumen alto, remoción ×0,5, revisión
+  de 40 s y campañas), por entre 0,2 y 1,2 puntos. En todas, buena parte de la suba viene de la base: la situación actual colapsa o baja menos
   contenido legítimo por error, y sus impresiones legítimas crecen más que las de las alternativas (×1,125
   contra ×1,10 con volumen alto; ×1,049 contra ×1,025 con campañas; ×1,026 contra ×1,007 con revisión de
   40 s; ×1,015 contra ×1,004 con remoción ×0,5). La degradación 0,3 queda dentro del tope en todas.
@@ -635,7 +637,7 @@ después del clasificador, con el mismo efecto que la fricción pero evitando m�
 
 1. La intensidad de la degradación. 0,40 ahorra 96 miles de USD por mes contra la 0,3 y deja 0,7 puntos de
    margen hasta el tope; 0,42 ahorra 113 y deja 0,3; 0,3 deja 3,3 puntos y es la única que entra en el tope
-   en todas las condiciones que terminaron (ver correcciones 4 y 5). Una forma de presentarlo: la intensidad
+   en las ocho condiciones (ver correcciones 4 y 5). Una forma de presentarlo: la intensidad
    es una perilla, 0,40 con la carga de hoy y 0,3 si sube el volumen, la carga de revisión o las campañas.
 2. Contra qué se mide el tope cuando la situación actual colapsa. Con volumen ×1,1 un moderador no da abasto,
    hoy sirve más contenido legítimo (lo baja tarde) y eso infla las legítimas perdidas de todas las
@@ -656,7 +658,5 @@ después del clasificador, con el mismo efecto que la fricción pero evitando m�
   máquina, en `resultados/final/`. En el repo están el código, los logs, las figuras y este archivo.
   Reproducir todo lleva unas cinco horas con 8 procesos (`experimentos.ipynb`, última celda).
 - La rama `correcciones-final` no está pusheada.
-- La sensibilidad con N = 73 de volumen bajo, remoción ×1,5, revisión de 10 s y demora en mezcla sigue
-  corriendo en esta máquina (termina cerca de la 1 del viernes 4/12). Después: `../.venv/bin/python
-  analisis_final.py sensibilidad` y completar la tabla de la corrección 5. La cola de corridas no está en
-  el repo; si se corta, se relanza con `../.venv/bin/python correcciones_final.py sensibilidad 8` y retoma.
+- La presentación de la defensa está en `defensa/` y el guion con las preguntas, en `defensa-guion.md`
+  (sábado 5/12).
