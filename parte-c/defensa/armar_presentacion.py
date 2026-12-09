@@ -382,13 +382,13 @@ caja(sl, 8.5, 1.5, 4.23, 5.1, [
 ], size=14, espacio=4)
 
 # 11. Lógica del bucle (KAN-1008) -------------------------------------------------------------------------------
-sl = diapo("El bucle de cada generación siempre termina: a lo sumo 16 vueltas, y cada reenvío genera menos de uno",
+sl = diapo("El bucle de cada generación siempre termina: a lo sumo 16 vueltas, de la generación 0 a la 15, y cada reenvío genera menos de uno",
            "Presenta: Gonzalo (unos 50 segundos). Es la lógica principal. Cada vuelta es una generación nueva de reenvíos, "
            "hecha por otras cuentas. Se marcan k de los n reenvíos vivos, esos k se moderan una sola vez, y si se baja alguno "
            "sube f, la fracción removida, que achica a todos los hijos que vienen. El lazo no es infinito por dos razones: "
-           "el decaimiento por generación vale cero en la 16, la más profunda observada, y desde la primera generación cada "
+           "el decaimiento por generación vale cero en la 15, la más profunda observada (la publicación original es la 0), y desde la primera generación cada "
            "reenvío orgánico genera 0,815 en promedio, menos de uno. Un control del simulador frena la corrida si alguna "
-           "publicación pasara la generación 16.",
+           "publicación pasara la generación 15.",
            fuente="Hijos medidos en la muestra de la cátedra, sin las 14 cascadas cortadas en 500 eventos.")
 imagen(sl, os.path.join(TM, "figuras-defensa/logica-del-bucle.png"), 0.6, 1.45, w=7.2, h=5.1)
 caja(sl, 8.2, 1.5, 4.53, 5.1, [
@@ -597,10 +597,10 @@ sl = diapo("Dificultades: lo que obligó a cambiar el modelo o el experimento, y
 tabla(sl, 0.6, 1.5, 12.13, [
     ["Problema", "Solución"],
     ["Con el menor costo como único criterio, lo más barato frenaba casi todos los reenvíos y perdía el 78 % de las legítimas", "menor costo con un tope del 15 % de legítimas perdidas"],
-    ["Medir los hijos por tipo de cuenta con las campañas las contaba dos veces; la latencia bajó de 139 a 98 min", "se midieron sólo con las orgánicas y se recalibró la escala de 53 a 57,3"],
+    ["Medidos con todas las publicaciones, los hijos por tipo de cuenta contaban dos veces el efecto de las campañas; al corregirlo, la latencia simulada dejó de coincidir con la observada", "se midieron sólo con las orgánicas y se recalibró la escala de 53 a 57,3"],
     ["La escala está cerca de la saturación de un moderador: con 60, la cola crece sin límite", "se probaron escalas vecinas con 40 réplicas y se declara como limitación"],
     ["Una publicación aprobada vuelve a la cola en la generación siguiente, y parecía un error", "cada vuelta es una generación nueva y está acotada; un control frena la corrida si se pasa"],
-    ["Un mes simulado tarda 40 s: el N inicial de 238 réplicas llevaba unas 10 horas", "dos rondas, procesos en paralelo y corridas que retoman donde quedaron"],
+    ["Un mes simulado tarda 40 s: con el N de la segunda entrega, 238 réplicas, cada alternativa llevaba unas dos horas y media", "dos rondas, procesos en paralelo y corridas que retoman donde quedaron"],
     ["El código usaba un modo de paralelismo que no existe en Windows", "un parámetro de procesos; con 1 corre en serie"],
 ], [6.6, 5.53], size=14, alto_fila=0.64, centrar_desde=9, alto_enc=0.45)
 

@@ -151,7 +151,7 @@ Cada vuelta es una generación nueva de reenvíos, hecha por otras cuentas.
 2. Esos k se moderan una sola vez.
 3. Si se baja alguno, sube la fracción removida, que achica a todos los hijos que vienen.
 
-El lazo termina por dos razones: el decaimiento vale cero en la generación 16, y desde la primera generación cada reenvío genera 0,815 hijos en promedio, menos de uno.
+El lazo termina por dos razones: el decaimiento vale cero en la generación 15, la más profunda observada (la publicación original es la 0), y desde la primera generación cada reenvío genera 0,815 hijos en promedio, menos de uno.
 
 ### Gonzalo — 12. A priori
 
@@ -256,7 +256,7 @@ Las contamos como decisiones:
 | 12 | ¿Qué condición da vuelta la recomendación? | Que la revisión tarde 40 segundos: gana la fricción por 114,6 miles. Con más volumen o campañas más fuertes, hay que bajar a 0,3. | 9, 25 |
 | 13 | ¿Por qué el clasificador nuevo sólo con dos moderadores? | En el stress test, con un moderador marca el doble, la cola llega a 9.026 ítems y las remociones llegan casi dos días tarde. | 16 |
 | 14 | ¿Por qué un tercer moderador no sirve? | Con dos, la latencia ya está en el piso de 90 minutos, que es la demora fija hasta la bandeja. El tercero cuesta un sueldo y da 90,4. | 12 |
-| 15 | ¿El bucle puede no terminar? | No. El decaimiento vale cero en la generación 16 y cada reenvío genera 0,815 hijos en promedio. Además, un control frena la corrida si alguna pasa la 16. | 11 |
+| 15 | ¿El bucle puede no terminar? | No. El decaimiento vale cero en la generación 15 (la original es la 0), así que son a lo sumo 16 vueltas, y cada reenvío genera 0,815 hijos en promedio. Además, un control frena la corrida si alguna pasa la 15. | 11 |
 | 16 | ¿Por qué una publicación aprobada vuelve a la cola? | No vuelve la misma. Cada vuelta es una generación nueva de reenvíos, hecha por otras cuentas, y se modera otra vez. | 11, 20 |
 | 17 | ¿Por qué la publicación no espera en la cola? | Porque en los datos la propagación no se frena mientras se modera. La cola es del ítem, otra entidad. | 10 |
 | 18 | ¿Qué distribución usaron para la demora entre generaciones, y pasa el test? | Gamma, de forma 0,55 y escala 128 minutos. Con tantos datos ninguna pasa Kolmogorov-Smirnov; la gamma es la que más se acerca, con D = 0,080. La mezcla de dos canales entra en la sensibilidad y no cambia la elección. | 12, 25 |
