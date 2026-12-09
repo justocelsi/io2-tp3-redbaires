@@ -80,4 +80,4 @@ ax.set_title(f"Cola de moderación hora por hora, semilla {args.semilla}, {cond}
 ax.spines[["top", "right"]].set_visible(False); ax.grid(alpha=.3)
 nombre = "demo_" + ("base" if not esc else "_".join(f"{k}{v}" for k, v in esc.items())) + f"_s{args.semilla}.png"
 fig.savefig(f"resultados/demo/{nombre}", dpi=150, bbox_inches="tight")
-print(f"\nFigura: parte-c/resultados/demo/{nombre}")
+print(f"\nFigura: resultados/demo/{nombre}")

@@ -1,6 +1,7 @@
 # Los datos y el enunciado son de la cátedra: cada uno los baja del campus
 datos/*
 !datos/README.md
+# el zip del simulador del final lleva los datos: se arma con final/armar_zip.py
 *.zip
 *.pdf
 *.csv
@@ -16,6 +17,7 @@ parte-a/numeros.txt
 # el informe sí se sube
 !parte-a/*.pdf
 !parte-b/*.pdf
+!final/*.pdf
 
 # Parte B: la misma plantilla
 parte-b/25C2-GXX-MC-TITULO.docx

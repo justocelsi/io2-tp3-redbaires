@@ -4,6 +4,11 @@ Uso, desde parte-c/, con un Python que tenga python-pptx y Pillow:
     python defensa/armar_presentacion.py <plantilla.pptx>
 La plantilla es «Template-Estructura Defensa Simulacion.pptx» del campus. Sale defensa/26C2-G05-Defensa-RedBaires.pptx.
 Los números salen de correcciones-final.md, del informe del TP3C y de resultados/final/*.csv.
+
+Orden (9/12/2026, anuncio de la cátedra: «como una presentación de caso de negocio: ¡Resumen ejecutivo! Y luego el
+sustento»): portada, resumen ejecutivo, el sustento del proyecto y la recomendación final con la tabla resumen
+(defensa del proyecto, 7 a 10 min); después la defensa del simulador (modelo operativo, verificación, validación,
+N y longitud de corrida, demo y dificultades, 7 a 10 min); al final, el anexo para las preguntas.
 """
 import os, sys, copy
 from PIL import Image
@@ -188,9 +193,55 @@ sl.notes_slide.notes_text_frame.text = (
     "La pregunta es qué medidas conviene tomar contra la difusión de rumores, en qué intensidad y cuándo cambia la respuesta. "
     "Los 984 millones son el promedio de 73 meses simulados de la situación actual; a 0,00592 USD cada una son unos 5,8 millones de USD por mes.")
 
-# 2. El problema ------------------------------------------------------------------------------------------------
+# 2. Resumen ejecutivo: el caso de negocio entero, antes del sustento (anuncio de la cátedra del 9/12/2026) --------
+sl = diapo("Resumen ejecutivo: con 2 moderadores, el clasificador 95/90 y la degradación 0,40, RedBaires ahorra 867 miles de USD por mes",
+           "Presenta: Justo (unos 80 segundos). Es el caso de negocio entero en una diapositiva, como pidió la cátedra: "
+           "primero el resumen ejecutivo y después el sustento. "
+           "El problema: RedBaires sirve 984 millones de impresiones nocivas por mes, y ese daño es el 99 % de lo que le cuesta. "
+           "Recomendamos dos moderadores, el clasificador 95/90 y degradar 0,40 el alcance de lo que el detector marca como "
+           "campaña. Baja el costo 867 miles de USD por mes, saca 240 millones de impresiones nocivas y pierde el 14,3 % de las "
+           "legítimas, dentro del tope del 15 %. Con dos moderadores la latencia baja al piso de 90 minutos. Y cambia en tres "
+           "casos, que son los de abajo. Todo lo que sigue es cómo llegamos a esto.",
+           fuente="Hoy: ronda 2. Recomendada: barrido de intensidades. " + RONDA2 + " Las diferencias son apareadas réplica a réplica.")
+rect(sl, 0.6, 1.42, 5.2, 1.1, RGBColor(0xF6, 0xF8, 0xFB), linea=LINEA)
+caja(sl, 0.75, 1.47, 4.9, 1.0, [
+    [("El problema", {"bold": True, "size": 15})],
+    [("984 millones de impresiones nocivas por mes: el 99 % de un costo total de 5.885 miles de USD por mes, "
+      "con un solo moderador al 93 %.", {"size": 13, "color": GRIS})],
+], espacio=2, anchor=MSO_ANCHOR.MIDDLE)
+rect(sl, 5.95, 1.42, 6.78, 1.1, NAVY)
+caja(sl, 6.1, 1.47, 6.48, 1.0, [
+    [("La recomendación", {"bold": True, "size": 15, "color": BLANCO})],
+    [("2 moderadores + clasificador 95/90 + degradación 0,40 del alcance de las campañas detectadas",
+      {"size": 16, "bold": True, "color": BLANCO})],
+], espacio=2, anchor=MSO_ANCHOR.MIDDLE)
+cols = [("Costo por mes", "5.885", "5.017", "miles de USD", "−867 ± 18 por mes"),
+        ("Impresiones nocivas", "984", "744", "millones por mes", "−240 millones (−24 %)"),
+        ("Legítimas perdidas", "0 %", "14,3 %", "de las de hoy", "tope: 15 %"),
+        ("Latencia de moderación", "144", "91", "minutos, mediana", "piso: 90 minutos")]
+for i, (lab, hoy, rec, uni, delta) in enumerate(cols):
+    x = 0.6 + i * 3.08
+    rect(sl, x, 2.67, 2.9, 1.72, TINTE)
+    caja(sl, x + 0.15, 2.72, 2.6, 1.62, [
+        [(lab, {"size": 14, "bold": True})],
+        [(hoy, {"size": 20, "color": NARANJA, "bold": True}), ("  →  ", {"size": 20, "color": GRIS}), (rec, {"size": 26, "color": AZUL, "bold": True})],
+        [(uni, {"size": 13, "color": GRIS})],
+        [(delta, {"size": 14, "bold": True, "color": VERDE if i != 2 else NAVY})],
+    ], espacio=2)
+caja(sl, 0.6, 4.47, 12.1, 0.38, [[("Hoy", {"color": NARANJA, "bold": True}), ("  →  ", {"color": GRIS}),
+                                  ("con la recomendación", {"color": AZUL, "bold": True}),
+                                  ("      La recomendación cambia si:", {"bold": True})]], size=14)
+casos = [("Cada revisión tarda 40 segundos", "conviene la fricción en lugar de la degradación: es 114,6 ± 8,4 miles de USD por mes más barata"),
+         ("Sube la carga (volumen +10 %, campañas más fuertes, remoción a la mitad)", "bajar la degradación a 0,3, que queda dentro del tope en las ocho condiciones"),
+         ("La impresión nociva vale el mínimo de su rango, 0,0011 USD", "alcanza con 2 moderadores y el clasificador, sin degradación")]
+for i, (si, entonces) in enumerate(casos):
+    y = 4.92 + i * 0.57
+    rect(sl, 0.6, y, 12.13, 0.5, RGBColor(0xF6, 0xF8, 0xFB))
+    caja(sl, 0.75, y + 0.02, 11.9, 0.46, [[(si + ": ", {"bold": True}), (entonces, {"color": GRIS})]], size=13, anchor=MSO_ANCHOR.MIDDLE)
+
+# 3. El problema, primer sustento ------------------------------------------------------------------------------------------------
 sl = diapo("Hoy el 99 % del costo es el daño de las impresiones nocivas, y un solo moderador trabaja al 93 %",
-           "Presenta: Justo (unos 50 segundos). Hoy cuesta 5.885 miles de USD por mes, y casi todo (983,6 millones de "
+           "Presenta: Justo (unos 40 segundos). Arranca el sustento. Hoy cuesta 5.885 miles de USD por mes, y casi todo (983,6 millones de "
            "impresiones nocivas por 0,00592 USD, unos 5.823 miles) es daño de lo nocivo: los sueldos y la revisión son "
            "chicos al lado. Por eso la pregunta es cuántas impresiones nocivas saca cada medida y cuánto contenido legítimo "
            "se lleva puesto. El moderador está casi saturado: la latencia de 144 minutos reproduce los 139 observados. "
@@ -210,39 +261,6 @@ caja(sl, 7.8, 1.75, 4.7, 4.45, [
     [("Nuestro criterio", {"bold": True, "size": 16})],
     [("El menor costo total por mes, siempre que no se pierda más del 15 % de las impresiones legítimas de hoy.", {"size": 15})],
 ], espacio=8)
-
-# 3. Resultados / recomendación ---------------------------------------------------------------------------------
-sl = diapo("Recomendamos 2 moderadores, el clasificador 95/90 y degradar 0,40 el alcance de las campañas detectadas",
-           "Presenta: Justo (unos 70 segundos). [A CONFIRMAR CON EL GRUPO: intensidad 0,40, 0,42 o 0,3 de la entrega. "
-           "0,40 ahorra 96 miles por mes contra 0,3 y deja 0,7 puntos de margen hasta el tope; 0,42 ahorra 17 más y deja 0,3; "
-           "0,3 es la única que entra en el tope en las ocho condiciones de la sensibilidad.] "
-           "La recomendación baja el costo 867 miles de USD por mes, saca 240 millones de impresiones nocivas y pierde el "
-           "14,3 % de las legítimas, dentro del tope. Con dos moderadores la latencia baja al piso de 90 minutos. "
-           "Y cambia en tres casos, que son los de abajo.",
-           fuente="Hoy: ronda 2. Recomendada: barrido de intensidades. " + RONDA2 + " Las diferencias son apareadas réplica a réplica.")
-cols = [("Costo por mes", "5.885", "5.017", "miles de USD", "−867 ± 18 por mes"),
-        ("Impresiones nocivas", "984", "744", "millones por mes", "−240 millones (−24 %)"),
-        ("Legítimas perdidas", "0 %", "14,3 %", "de las de hoy", "tope: 15 %"),
-        ("Latencia de moderación", "144", "91", "minutos, mediana", "piso: 90 minutos")]
-for i, (lab, hoy, rec, uni, delta) in enumerate(cols):
-    x = 0.6 + i * 3.08
-    rect(sl, x, 1.55, 2.9, 2.05, TINTE)
-    caja(sl, x + 0.15, 1.65, 2.6, 1.85, [
-        [(lab, {"size": 15, "bold": True})],
-        [(hoy, {"size": 22, "color": NARANJA, "bold": True}), ("  →  ", {"size": 22, "color": GRIS}), (rec, {"size": 30, "color": AZUL, "bold": True})],
-        [(uni, {"size": 14, "color": GRIS})],
-        [(delta, {"size": 15, "bold": True, "color": VERDE if i != 2 else NAVY})],
-    ], espacio=4)
-caja(sl, 0.6, 3.8, 12.1, 0.4, [[("Hoy", {"color": NARANJA, "bold": True}), ("  →  ", {"color": GRIS}),
-                                  ("con la recomendación", {"color": AZUL, "bold": True}),
-                                  ("      La recomendación cambia si:", {"bold": True})]], size=15)
-casos = [("Cada revisión tarda 40 segundos", "conviene la fricción en lugar de la degradación: es 114,6 ± 8,4 miles de USD por mes más barata"),
-         ("Sube la carga (volumen +10 %, campañas más fuertes, remoción a la mitad)", "bajar la degradación a 0,3, que queda dentro del tope en las ocho condiciones"),
-         ("La impresión nociva vale el mínimo de su rango, 0,0011 USD", "alcanza con 2 moderadores y el clasificador, sin degradación")]
-for i, (si, entonces) in enumerate(casos):
-    y = 4.4 + i * 0.72
-    rect(sl, 0.6, y, 12.13, 0.62, RGBColor(0xF6, 0xF8, 0xFB))
-    caja(sl, 0.75, y + 0.03, 11.9, 0.56, [[(si + ": ", {"bold": True}), (entonces, {"color": GRIS})]], size=14, anchor=MSO_ANCHOR.MIDDLE)
 
 # 4. Cuadros finales: VD y VR -------------------------------------------------------------------------------------
 sl = diapo("Cuatro palancas, dos variables de referencia y un criterio: el menor costo dentro del tope",
@@ -292,7 +310,7 @@ for i, (n, tit, txt) in enumerate(pasos):
 
 # 6. Intensidad -------------------------------------------------------------------------------------------------
 sl = diapo("La intensidad óptima de la degradación es la que toca el tope: elegimos 0,40",
-           "Presenta: Ian (unos 60 segundos). [A CONFIRMAR CON EL GRUPO: 0,40, 0,42 o 0,3.] El tutor nos marcó que filtramos "
+           "Presenta: Ian (unos 60 segundos). El tutor nos marcó que filtramos "
            "las intensidades con cada palanca sola, y que combinada con el clasificador la degradación podía subir. Hicimos "
            "el barrido. A la izquierda, cuánto se ahorra contra la 0,3; a la derecha, cuánto se pierde de legítimas. "
            "El costo baja siempre y las pérdidas suben siempre, así que el óptimo es el borde: 0,42 con el extremo superior "
@@ -413,9 +431,140 @@ caja(sl, 8.25, 5.0, 4.48, 1.5, [[("Lo que ninguna moderación resuelve: ", {"bol
                                    ("el 26 % de las impresiones nocivas es de la publicación original, antes de cualquier marca.", {"color": GRIS})]],
      size=14)
 
-# 13. Vistas del simulador / demo -------------------------------------------------------------------------------
+# 13. Recomendación final con tabla resumen: cierra la defensa del proyecto ---------------------------------------------------------------------
+sl = diapo("Recomendación: pasar a 2 moderadores, sumar el clasificador 95/90 y degradar 0,40 las campañas detectadas",
+           "Presenta: Justo (unos 60 segundos). La tabla resume las finalistas. "
+           "La columna que decide es la diferencia apareada contra la recomendada: ninguna toca el cero. Lo que haríamos en "
+           "el lugar de la Dirección: el segundo moderador y el clasificador ya, porque le ganan a hoy con cualquier precio de "
+           "la impresión nociva; la degradación en 0,40, y bajarla a 0,3 si sube el volumen o se refuerzan las campañas. "
+           "Cerrar con: ¿preguntas?",
+           fuente="Ronda 2 y barrido de intensidades: " + RONDA2 + " Diferencias apareadas réplica a réplica; la de la fricción, 117,5 ± 8,7 con Bonferroni para tres comparaciones.")
+tabla(sl, 0.6, 1.5, 12.13, [
+    ["Alternativa", "Costo (miles de USD por mes)", "Cuánto más cuesta por mes que la recomendada", "Nocivas (millones por mes)", "Legítimas perdidas", "Dentro del tope"],
+    ["Situación actual: 1 moderador", "5.885 ± 30", "+867 ± 18", "984", "0 %", "sí"],
+    ["2 moderadores + clasificador", "5.193 ± 20", "+175 ± 7", "870", "−1,8 %", "sí"],
+    ["2 moderadores + clasificador + fricción", "5.135 ± 19", "+118 ± 7", "831", "10,7 %", "sí"],
+    ["2 moderadores + clasificador + degradación 0,3", "5.114 ± 18", "+96 ± 2", "766", "11,7 %", "sí"],
+    ["2 moderadores + clasificador + degradación 0,40", "5.017 ± 18", "recomendada", "744", "14,3 %", "sí, 0,7 puntos de margen"],
+], [3.5, 1.7, 2.2, 1.55, 1.35, 1.85], size=14, alto_fila=0.55, resaltar=(5,), alto_enc=0.75)
+rect(sl, 0.6, 5.15, 12.13, 1.35, TINTE)
+caja(sl, 0.8, 5.2, 11.75, 1.25, [
+    [("Lo que haríamos en lugar de la Dirección: ", {"bold": True}),
+     ("el segundo moderador y el clasificador ya, porque le ganan a la situación actual con cualquier precio de la impresión nociva; "
+      "la degradación en 0,40, bajándola a 0,3 si sube el volumen o se refuerzan las campañas; y si la revisión pasa a tardar 40 segundos por ítem, fricción en lugar de degradación.", {"color": GRIS})],
+], size=15, anchor=MSO_ANCHOR.MIDDLE)
+
+# S1. El simulador: portadilla de la segunda instancia de la defensa (7 a 10 minutos) ------------------------------
+sl = p.slides.add_slide(LAY["Section Header"])
+numero[0] += 1
+t = sl.shapes.title
+t.left, t.top, t.width, t.height = Inches(0.6), Inches(2.3), Inches(12.1), Inches(1.3)
+t.text_frame.paragraphs[0].alignment = PP_ALIGN.LEFT
+run(t.text_frame.paragraphs[0], "El simulador", size=40, bold=True)
+body = sl.placeholders[1]
+body.left, body.top, body.width, body.height = Inches(0.6), Inches(3.7), Inches(12.1), Inches(2.4)
+bt = body.text_frame
+bt.word_wrap = True
+run(bt.paragraphs[0], " · ".join(["Cómo está hecho", "Cómo se sabe que anda", "Cuántas corridas y de qué largo",
+                                  "Demo con las preguntas de la Dirección", "Dificultades"]), size=18, color=GRIS)
+sl.notes_slide.notes_text_frame.text = (
+    "Arranca la defensa del simulador, de 7 a 10 minutos contando el simulador andando. Lo anterior fue el proyecto. "
+    "Acá va cómo está construido el modelo operativo, cómo se verificó y validó, de dónde salen N y la longitud de corrida, "
+    "la demo y las dificultades.")
+
+# S2. Modelo operativo: cómo está hecho ------------------------------------------------------------------------------
+sl = diapo("Cómo está hecho: cada bloque del modelo es una pieza de SimPy, y la moderación toca la propagación por una sola vía",
+           "Presenta: Gonzalo (unos 90 segundos). El simulador está en Python con SimPy; el tutor lo aceptó con la condición "
+           "de mostrar a qué bloque de AnyLogic equivale cada parte, que es la tabla de abajo. Arriba, el lazo de la "
+           "publicación: una vuelta por generación, con exponer, clasificar y reenviar. Abajo, el ítem de moderación, que es "
+           "el que hace la cola. La flecha roja es la única vía por la que la moderación cambia la propagación: la fracción "
+           "removida, que achica a todos los hijos que vienen. Las variables de decisión entran como parámetros del "
+           "experimento, así que una alternativa nueva no toca el código.",
+           fuente="Simulador: parte-c/simulador.ipynb, en Python 3 con SimPy. La figura y las equivalencias son las de la parte B; la escala, la calibrada después.")
+imagen(sl, os.path.join(os.path.dirname(PC), "parte-b", "figuras", "b1_bloques.png"), 0.6, 1.4, w=12.13, h=3.05)
+tabla(sl, 0.6, 4.55, 12.13, [
+    ["Bloque de AnyLogic", "En el simulador"],
+    ["Source", "proceso llegadas: tiempos exponenciales con la tasa de cada hora, por la escala 57,3"],
+    ["Delay", "env.timeout: la demora entre generaciones (gamma) y los 90 minutos hasta la bandeja"],
+    ["SelectOutput", "un sorteo y un if: si Centinela marca k reenvíos, nace un ítem de moderación"],
+    ["Queue + Service + ResourcePool", "simpy.Resource con c moderadores y moderadores.request(); la cola es FIFO"],
+    ["Parámetros del experimento", "c, clasificador, umbral y reducción de la fricción, intensidad de la degradación y volumen"],
+], [3.3, 8.83], size=12, alto_fila=0.33, centrar_desde=9, alto_enc=0.36)
+
+# S3. Verificación: stress test y controles (era A1 del anexo)
+sl = diapo("Verificación: moviendo una cosa por vez, el simulador responde para el lado esperado",
+           "Presenta: Ian (unos 60 segundos). Contesta «¿cómo saben que el simulador anda?». Una semana por escenario, misma semilla, moviendo una cosa "
+           "por vez. Lo inesperado fue el clasificador nuevo con un moderador: marca el doble, la cola llega a 9.026 y las "
+           "remociones llegan casi dos días tarde, cuando la cascada ya terminó. Por eso el clasificador 95/90 sólo se probó "
+           "con 2 moderadores. Abajo, los controles que corren solos y frenan la corrida si algo no cierra.", fuente="Parte B: una semana por escenario, con dos días de calentamiento y la misma semilla.")
+tabla(sl, 0.6, 1.5, 12.13, [
+    ["Escenario", "Nocivas servidas en la semana (millones)", "Latencia mediana (min)", "Cola máxima (ítems)", "Publicaciones vivas, máximo"],
+    ["Hoy, 1 moderador", "218,1", "114", "306", "271"],
+    ["2 moderadores", "212,2", "91", "16", "261"],
+    ["Volumen +50 %, 1 moderador", "360,1", "2.506", "11.020", "427"],
+    ["Volumen +50 %, 2 moderadores", "320,4", "91", "36", "378"],
+    ["Volumen ×2, 4 moderadores", "421,5", "90", "21", "513"],
+    ["Fricción, umbral 5 y reducción 0,3", "171,3", "92", "39", "228"],
+    ["Degradación", "175,9", "93", "134", "229"],
+    ["Clasificador 0,85 / 0,75 con 1 moderador", "241,0", "2.639", "9.026", "293"],
+], [3.6, 2.6, 1.9, 1.9, 2.1], size=14, alto_fila=0.44, resaltar=(8,), alto_enc=0.55)
+rect(sl, 0.6, 5.72, 12.13, 0.82, TINTE)
+caja(sl, 0.8, 5.75, 11.75, 0.76, [
+    [("Controles automáticos, que frenan la corrida si algo no cierra: ", {"bold": True}),
+     ("ninguna latencia por debajo del piso de 90 min · ley de Little en la cola, L = 0,352 contra λ·W = 0,343 · "
+      "ocupación de 0,443 contra λ·E[servicio]/c = 0,448 (2 moderadores, una semana).", {"color": GRIS})],
+], size=13, anchor=MSO_ANCHOR.MIDDLE)
+
+# S4. Validación: la escala contra la latencia observada (era A2 del anexo)
+sl = diapo("Validación: con la escala 57,3, la latencia de hoy reproduce los 139 minutos observados",
+           "Presenta: Ian (unos 60 segundos). La muestra de la cátedra es un recorte de unas 28 publicaciones por día, así que el "
+           "volumen se escaló hasta que la cola de hoy reprodujera la latencia observada: 139 minutos es el dato de validación, "
+           "no un input. Calibramos con 40 réplicas en cinco escalas. Con 57,3 la mediana de los meses es 146, con IC de 138 a 153 que contiene 139, y el p90 da 347 contra 353. "
+           "Las escalas bajas son estables pero subestiman la cola. Ninguna reproduce a la vez el nivel y la estabilidad: el "
+           "modelo tiene una cola FIFO sin ningún mecanismo de descompresión, y la operación real seguramente lo tiene "
+           "(horas extra, triage). Los meses desbordados inflan el ahorro contra hoy un 2 % y no cambian la comparación entre "
+           "finalistas, que tienen dos moderadores y no forman cola.",
+           fuente="Hoy (1 moderador), 40 réplicas por escala; franja gris: latencia mediana de cada bloque de 30 días de la muestra.")
+imagen(sl, fig("figuras-final/f1_calibracion_escala.png"), 0.6, 1.45, w=7.9, h=5.1)
+caja(sl, 8.8, 1.6, 3.93, 4.9, [
+    [("57,3", {"bold": True, "size": 26, "color": AZUL})],
+    [("mediana de los meses: 146 min, IC del 95 % de 138 a 153 (observada: 139)", {"color": GRIS})],
+    [("p90: 347 min contra 353 observados", {"color": GRIS})],
+    [("Limitación declarada", {"bold": True})],
+    [("12 % de los meses pasa de 175 min; en los datos ningún bloque de 30 días pasa de 142. Infla el ahorro contra hoy en un 2 % y no cambia la comparación entre finalistas (21,1 contra 21,3 miles de USD).", {"color": GRIS})],
+], size=14, espacio=6)
+
+# S5. N y longitud de corrida (era A10 del anexo)
+sl = diapo("N y longitud de corrida: 73 meses por alternativa, con un error admitido de medio sueldo de moderador",
+           "Presenta: Ian (unos 50 segundos). Cada réplica es un mes, después de dos días de calentamiento que se "
+           "descartan porque la corrida arranca vacía. N se calculó con la diferencia apareada de costo entre finalistas de la ronda 1, y se tomó el par más exigente. "
+           "Las diferencias contra hoy no se usaron: con un moderador la cola se desborda en algunos meses y habría pedido "
+           "unas 400 réplicas, y contra hoy las diferencias son de cientos de miles, mucho más que el error admitido.",
+           fuente="Informe del TP3C, tabla 2: 30 réplicas de la ronda 1.")
+tabla(sl, 0.6, 1.6, 7.2, [
+    ["", "Valor"],
+    ["Par más exigente", "degradación 0,3 contra clasificador 95/90 con 2 moderadores"],
+    ["Desvío de la diferencia de costo, s", "32.947 USD por mes"],
+    ["t de Student, 29 grados de libertad", "2,045"],
+    ["Error admitido, ε", "7.920 USD por mes"],
+    ["N", "73 meses por combinación"],
+], [3.2, 4.0], size=14, alto_fila=0.62, resaltar=(5,))
+rect(sl, 8.2, 1.6, 4.53, 2.0, NAVY)
+caja(sl, 8.4, 1.7, 4.13, 1.8, [[("N ≥ (s · t₀,₀₂₅; ₂₉ / ε)²", {"color": BLANCO, "size": 22, "bold": True})],
+                                [("= (32.947 × 2,045 / 7.920)² ≈ 73", {"color": BLANCO, "size": 18})]],
+     anchor=MSO_ANCHOR.MIDDLE, align=PP_ALIGN.CENTER)
+caja(sl, 8.2, 3.85, 4.53, 2.65, [
+    [("Longitud de corrida", {"bold": True, "size": 15})],
+    [("Un mes de la plataforma por réplica. La corrida arranca un lunes, vacía, y descarta dos días de calentamiento.", {"color": GRIS})],
+    [("Semillas comunes", {"bold": True, "size": 15})],
+    [("Las semillas 100 a 172 son las mismas en todas las alternativas: cada diferencia se mide réplica a réplica.", {"color": GRIS})],
+], size=14, espacio=4)
+
+# S6. Vistas del simulador: demo -------------------------------------------------------------------------------
 sl = diapo("Demo: un mes de hoy contra la recomendada, con las mismas publicaciones",
-           "Presenta: Gonzalo, con la compu ya abierta en parte-c/ (unos 60 segundos; la corrida tarda menos de un minuto). "
+           "Presenta: Gonzalo, con la compu ya abierta en parte-c/ (unos 3 minutos; cada corrida tarda menos de un minuto). "
+           "Antes de correr, decir qué pregunta de la Dirección contesta cada una: la base, cuánto saca la recomendada; "
+           "--volumen 1.1, qué pasa si la plataforma crece; --revision 40, qué cambia si la moderación se vuelve más lenta. "
            "Comando: ../.venv/bin/python demo_defensa.py. Qué decir: las dos corridas ven exactamente las mismas "
            "publicaciones, así que la diferencia es sólo la decisión. Mirar la cola naranja: se arma el fin de semana y "
            "tarda días en bajar. La azul no pasa de unas decenas de ítems. Si el tribunal pide cambiar un supuesto: "
@@ -441,28 +590,19 @@ caja(sl, 8.65, 5.08, 3.95, 1.3, [[("python demo_defensa.py", {"color": BLANCO, "
                                   [("--remocion 0.5  --d 0.3", {"color": BLANCO, "font": "Courier New", "size": 14})]],
      anchor=MSO_ANCHOR.MIDDLE, espacio=2)
 
-# 14. Recomendación final con tabla resumen ---------------------------------------------------------------------
-sl = diapo("Recomendación: pasar a 2 moderadores, sumar el clasificador 95/90 y degradar 0,40 las campañas detectadas",
-           "Presenta: Justo (unos 60 segundos). [A CONFIRMAR CON EL GRUPO: 0,40, 0,42 o 0,3.] La tabla resume las finalistas. "
-           "La columna que decide es la diferencia apareada contra la recomendada: ninguna toca el cero. Lo que haríamos en "
-           "el lugar de la Dirección: el segundo moderador y el clasificador ya, porque le ganan a hoy con cualquier precio de "
-           "la impresión nociva; la degradación en 0,40, y bajarla a 0,3 si sube el volumen o se refuerzan las campañas. "
-           "Cerrar con: ¿preguntas?",
-           fuente="Ronda 2 y barrido de intensidades: " + RONDA2 + " Diferencias apareadas réplica a réplica; la de la fricción, 117,5 ± 8,7 con Bonferroni para tres comparaciones.")
+# S7. Dificultades (era A11 del anexo)
+sl = diapo("Dificultades: lo que obligó a cambiar el modelo o el experimento, y cómo se resolvió",
+           "Presenta: Justo (unos 50 segundos). Cierra la defensa del simulador. La plantilla de la cátedra anticipa esta pregunta. Contarlas como decisiones, no como historia.",
+           fuente="Informe del TP3C, tabla 3, y corrección 9 del tutor.")
 tabla(sl, 0.6, 1.5, 12.13, [
-    ["Alternativa", "Costo (miles de USD por mes)", "Cuánto más cuesta por mes que la recomendada", "Nocivas (millones por mes)", "Legítimas perdidas", "Dentro del tope"],
-    ["Situación actual: 1 moderador", "5.885 ± 30", "+867 ± 18", "984", "0 %", "sí"],
-    ["2 moderadores + clasificador", "5.193 ± 20", "+175 ± 7", "870", "−1,8 %", "sí"],
-    ["2 moderadores + clasificador + fricción", "5.135 ± 19", "+118 ± 7", "831", "10,7 %", "sí"],
-    ["2 moderadores + clasificador + degradación 0,3", "5.114 ± 18", "+96 ± 2", "766", "11,7 %", "sí"],
-    ["2 moderadores + clasificador + degradación 0,40", "5.017 ± 18", "recomendada", "744", "14,3 %", "sí, 0,7 puntos de margen"],
-], [3.5, 1.7, 2.2, 1.55, 1.35, 1.85], size=14, alto_fila=0.55, resaltar=(5,), alto_enc=0.75)
-rect(sl, 0.6, 5.15, 12.13, 1.35, TINTE)
-caja(sl, 0.8, 5.2, 11.75, 1.25, [
-    [("Lo que haríamos en lugar de la Dirección: ", {"bold": True}),
-     ("el segundo moderador y el clasificador ya, porque le ganan a la situación actual con cualquier precio de la impresión nociva; "
-      "la degradación en 0,40, bajándola a 0,3 si sube el volumen o se refuerzan las campañas; y si la revisión pasa a tardar 40 segundos por ítem, fricción en lugar de degradación.", {"color": GRIS})],
-], size=15, anchor=MSO_ANCHOR.MIDDLE)
+    ["Problema", "Solución"],
+    ["Con el menor costo como único criterio, lo más barato frenaba casi todos los reenvíos y perdía el 78 % de las legítimas", "menor costo con un tope del 15 % de legítimas perdidas"],
+    ["Medir los hijos por tipo de cuenta con las campañas las contaba dos veces; la latencia bajó de 139 a 98 min", "se midieron sólo con las orgánicas y se recalibró la escala de 53 a 57,3"],
+    ["La escala está cerca de la saturación de un moderador: con 60, la cola crece sin límite", "se probaron escalas vecinas con 40 réplicas y se declara como limitación"],
+    ["Una publicación aprobada vuelve a la cola en la generación siguiente, y parecía un error", "cada vuelta es una generación nueva y está acotada; un control frena la corrida si se pasa"],
+    ["Un mes simulado tarda 40 s: el N inicial de 238 réplicas llevaba unas 10 horas", "dos rondas, procesos en paralelo y corridas que retoman donde quedaron"],
+    ["El código usaba un modo de paralelismo que no existe en Windows", "un parámetro de procesos; con 1 corre en serie"],
+], [6.6, 5.53], size=14, alto_fila=0.64, centrar_desde=9, alto_enc=0.45)
 
 # Anexo ---------------------------------------------------------------------------------------------------------
 sl = p.slides.add_slide(LAY["Section Header"])
@@ -475,47 +615,10 @@ body = sl.placeholders[1]
 body.left, body.top, body.width, body.height = Inches(0.6), Inches(3.7), Inches(12.1), Inches(2.4)
 bt = body.text_frame
 bt.word_wrap = True
-items = ["Stress test", "Calibración de la escala", "Por qué las palancas no se suman", "A priori contra simulación",
-         "Degradación contra fricción", "Sensibilidad completa", "Cascadas grandes", "Efectos del diseño factorial",
-         "Precio de la impresión nociva", "Cálculo de N", "Dificultades"]
+items = ["Por qué las palancas no se suman", "A priori contra simulación", "Degradación contra fricción",
+         "Sensibilidad completa", "Cascadas grandes", "Efectos del diseño factorial", "Precio de la impresión nociva"]
 run(bt.paragraphs[0], " · ".join(items), size=18, color=GRIS)
 sl.notes_slide.notes_text_frame.text = "No se presenta. Son slides preparadas para responder preguntas del tribunal."
-
-# A1. Stress test
-sl = diapo("Stress test: el simulador responde como se esperaba, y un clasificador mejor con un solo moderador empeora todo",
-           "Para la pregunta «¿cómo saben que el simulador anda?». Una semana por escenario, misma semilla, moviendo una cosa "
-           "por vez. Lo inesperado fue el clasificador nuevo con un moderador: marca el doble, la cola llega a 9.026 y las "
-           "remociones llegan casi dos días tarde, cuando la cascada ya terminó. Por eso el clasificador 95/90 sólo se probó "
-           "con 2 moderadores.", fuente="Parte B: una semana por escenario, con dos días de calentamiento y la misma semilla.", anexo=True)
-tabla(sl, 0.6, 1.5, 12.13, [
-    ["Escenario", "Nocivas servidas en la semana (millones)", "Latencia mediana (min)", "Cola máxima (ítems)", "Publicaciones vivas, máximo"],
-    ["Hoy, 1 moderador", "218,1", "114", "306", "271"],
-    ["2 moderadores", "212,2", "91", "16", "261"],
-    ["Volumen +50 %, 1 moderador", "360,1", "2.506", "11.020", "427"],
-    ["Volumen +50 %, 2 moderadores", "320,4", "91", "36", "378"],
-    ["Volumen ×2, 4 moderadores", "421,5", "90", "21", "513"],
-    ["Fricción, umbral 5 y reducción 0,3", "171,3", "92", "39", "228"],
-    ["Degradación", "175,9", "93", "134", "229"],
-    ["Clasificador 0,85 / 0,75 con 1 moderador", "241,0", "2.639", "9.026", "293"],
-], [3.6, 2.6, 1.9, 1.9, 2.1], size=14, alto_fila=0.52, resaltar=(8,), alto_enc=0.6)
-
-# A2. Calibración
-sl = diapo("La escala 57,3 reproduce la latencia observada, pero el 12 % de los meses simulados se desborda",
-           "Pregunta probable del tutor: la latencia de hoy daba 174 y 159 contra 139. Calibramos con 40 réplicas en cinco "
-           "escalas. Con 57,3 la mediana de los meses es 146, con IC de 138 a 153 que contiene 139, y el p90 da 347 contra 353. "
-           "Las escalas bajas son estables pero subestiman la cola. Ninguna reproduce a la vez el nivel y la estabilidad: el "
-           "modelo tiene una cola FIFO sin ningún mecanismo de descompresión, y la operación real seguramente lo tiene "
-           "(horas extra, triage). Los meses desbordados inflan el ahorro contra hoy un 2 % y no cambian la comparación entre "
-           "finalistas, que tienen dos moderadores y no forman cola.",
-           fuente="Hoy (1 moderador), 40 réplicas por escala; franja gris: latencia mediana de cada bloque de 30 días de la muestra.", anexo=True)
-imagen(sl, fig("figuras-final/f1_calibracion_escala.png"), 0.6, 1.45, w=7.9, h=5.1)
-caja(sl, 8.8, 1.6, 3.93, 4.9, [
-    [("57,3", {"bold": True, "size": 26, "color": AZUL})],
-    [("mediana de los meses: 146 min, IC del 95 % de 138 a 153 (observada: 139)", {"color": GRIS})],
-    [("p90: 347 min contra 353 observados", {"color": GRIS})],
-    [("Limitación declarada", {"bold": True})],
-    [("12 % de los meses pasa de 175 min; en los datos ningún bloque de 30 días pasa de 142. Infla el ahorro contra hoy en un 2 % y no cambia la comparación entre finalistas (21,1 contra 21,3 miles de USD).", {"color": GRIS})],
-], size=14, espacio=6)
 
 # A3. Interacción
 sl = diapo("Las palancas no se suman: atacan las mismas impresiones nocivas, y lo que cuestan no baja",
@@ -644,39 +747,6 @@ tabla(sl, 0.6, 4.2, 12.13, [
     ["2 moderadores + clasificador + fricción", "0,00099"],
     ["2 moderadores + clasificador + degradación", "0,00238"],
 ], [5.0, 7.13], size=14, alto_fila=0.5)
-
-# A10. Cálculo de N
-sl = diapo("N = 73 meses: el error admitido es medio sueldo de moderador, la decisión más chica",
-           "N se calculó con la diferencia apareada de costo entre finalistas de la ronda 1, y se tomó el par más exigente. "
-           "Las diferencias contra hoy no se usaron: con un moderador la cola se desborda en algunos meses y habría pedido "
-           "unas 400 réplicas, y contra hoy las diferencias son de cientos de miles, mucho más que el error admitido.",
-           fuente="Informe del TP3C, tabla 2: 30 réplicas de la ronda 1.", anexo=True)
-tabla(sl, 0.6, 1.6, 7.2, [
-    ["", "Valor"],
-    ["Par más exigente", "degradación 0,3 contra clasificador 95/90 con 2 moderadores"],
-    ["Desvío de la diferencia de costo, s", "32.947 USD por mes"],
-    ["t de Student, 29 grados de libertad", "2,045"],
-    ["Error admitido, ε", "7.920 USD por mes"],
-    ["N", "73 meses por combinación"],
-], [3.2, 4.0], size=14, alto_fila=0.62, resaltar=(5,))
-rect(sl, 8.2, 1.6, 4.53, 2.0, NAVY)
-caja(sl, 8.4, 1.7, 4.13, 1.8, [[("N ≥ (s · t₀,₀₂₅; ₂₉ / ε)²", {"color": BLANCO, "size": 22, "bold": True})],
-                                [("= (32.947 × 2,045 / 7.920)² ≈ 73", {"color": BLANCO, "size": 18})]],
-     anchor=MSO_ANCHOR.MIDDLE, align=PP_ALIGN.CENTER)
-
-# A11. Dificultades
-sl = diapo("Dificultades de la experimentación y cómo se resolvieron",
-           "La plantilla de la cátedra anticipa esta pregunta. Contarlas como decisiones, no como historia.",
-           fuente="Informe del TP3C, tabla 3, y corrección 9 del tutor.", anexo=True)
-tabla(sl, 0.6, 1.5, 12.13, [
-    ["Problema", "Solución"],
-    ["Con el menor costo como único criterio, lo más barato frenaba casi todos los reenvíos y perdía el 78 % de las legítimas", "menor costo con un tope del 15 % de legítimas perdidas"],
-    ["Medir los hijos por tipo de cuenta con las campañas las contaba dos veces; la latencia bajó de 139 a 98 min", "se midieron sólo con las orgánicas y se recalibró la escala de 53 a 57,3"],
-    ["La escala está cerca de la saturación de un moderador: con 60, la cola crece sin límite", "se probaron escalas vecinas con 40 réplicas y se declara como limitación"],
-    ["Una publicación aprobada vuelve a la cola en la generación siguiente, y parecía un error", "cada vuelta es una generación nueva y está acotada; un control frena la corrida si se pasa"],
-    ["Un mes simulado tarda 40 s: el N inicial de 238 réplicas llevaba unas 10 horas", "dos rondas, procesos en paralelo y corridas que retoman donde quedaron"],
-    ["El código usaba un modo de paralelismo que no existe en Windows", "un parámetro de procesos; con 1 corre en serie"],
-], [6.6, 5.53], size=14, alto_fila=0.64, centrar_desde=9, alto_enc=0.45)
 
 p.save(SALIDA)
 print(SALIDA, numero[0], "diapositivas")
