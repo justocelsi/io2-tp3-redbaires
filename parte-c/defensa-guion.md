@@ -22,7 +22,7 @@ La diapositiva 2 cuenta lo mismo que el resumen ejecutivo que se sube como archi
 
   Si cambia, hay que tocar el título y las tarjetas de la diapositiva 2, la diapositiva 6, la fila resaltada de la 13, el resumen ejecutivo y el informe final.
 - **El reparto de quién presenta.** El de abajo es una propuesta: Justo abre y cierra el proyecto, Ian cuenta los resultados y la verificación, y Gonzalo el modelo, cómo está hecho el simulador y la demo.
-- **El horario de la defensa,** que se elige en una planilla de la cátedra cuando llegue el anuncio.
+- **El horario de la defensa:** martes 22/12 a las 18:00 (elegido; Justo, 15/12/2026).
 - **Las preguntas de la plantilla de la cátedra** sobre el tiempo dedicado a cada etapa y la participación de cada uno. Las tiene que contestar el grupo con sus números; acá no se inventan.
 
 ## Lo que dice cada uno
@@ -40,7 +40,7 @@ La diapositiva 2 cuenta lo mismo que el resumen ejecutivo que se sube como archi
 | 9 | Sensibilidad | Ian | 0:50 |
 | 10 | Alcance y modelo (IDEF0) | Gonzalo | 0:45 |
 | 11 | Lógica del bucle | Gonzalo | 0:40 |
-| 12 | Cuantificaciones a priori | Gonzalo | 0:40 |
+| 12 | Cuantificaciones a priori | Justo | 0:40 |
 | 13 | Recomendación final | Justo | 0:45 |
 | | **Defensa del proyecto** | | **9:20** |
 | 14 | Portadilla: el simulador | Gonzalo | 0:10 |
@@ -52,7 +52,7 @@ La diapositiva 2 cuenta lo mismo que el resumen ejecutivo que se sube como archi
 | 20 | Dificultades | Justo | 0:50 |
 | | **Defensa del simulador** | | **8:20** |
 
-Por persona: Justo 4:45, Ian 6:10 y Gonzalo 6:45. Si hay que recortar el proyecto, la 7 y la 12 se pueden
+Por persona: Justo 5:25, Ian 6:10 y Gonzalo 6:05 (la 12 pasó a Justo el 15/12/2026 para emparejar). Si hay que recortar el proyecto, la 7 y la 12 se pueden
 decir en 20 segundos cada una; en el simulador, la demo se achica a la corrida base y una sola variante.
 
 ### Justo — 1. Portada
@@ -153,7 +153,7 @@ Cada vuelta es una generación nueva de reenvíos, hecha por otras cuentas.
 
 El lazo termina por dos razones: el decaimiento vale cero en la generación 15, la más profunda observada (la publicación original es la 0), y desde la primera generación cada reenvío genera 0,815 hijos en promedio, menos de uno.
 
-### Gonzalo — 12. A priori
+### Justo — 12. A priori
 
 A la izquierda, de dónde sale cada distribución. A la derecha, lo que esperábamos con una fila M/M/1 antes de simular:
 

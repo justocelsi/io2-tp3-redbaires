@@ -351,7 +351,7 @@ for i, (g, c) in enumerate([("1.499 → 151", "ítems: la cola máxima en una ho
 
 # 9. Sensibilidad -----------------------------------------------------------------------------------------------
 sl = diapo("La degradación 0,40 aguanta las condiciones favorables; si la carga sube, hay que bajarla a 0,3",
-           "Presenta: Gonzalo (unos 60 segundos). Movimos ocho cosas que la empresa no decide y los datos no confirman. "
+           "Presenta: Ian (unos 60 segundos). Movimos ocho cosas que la empresa no decide y los datos no confirman. "
            "En gris la degradación 0,3, en azul la 0,40. Arriba, con menos volumen, más remoción o revisión más rápida, la "
            "0,40 entra en el tope y es la más barata. En las cuatro de abajo la pasa por entre 0,2 y 1,2 puntos, y la 0,3 "
            "queda adentro. Ojo: buena parte de esa suba viene de la base, porque hoy colapsa y sirve más contenido legítimo, "
@@ -405,7 +405,7 @@ caja(sl, 8.2, 1.5, 4.53, 5.1, [
 
 # 12. Cuantificaciones a priori ---------------------------------------------------------------------------------
 sl = diapo("Lo que se esperaba antes de simular se cumplió: todo el valor de la moderación está en el segundo moderador",
-           "Presenta: Gonzalo (unos 60 segundos). A la izquierda, de dónde sale cada variable aleatoria. Con tantos datos "
+           "Presenta: Justo (unos 60 segundos). A la izquierda, de dónde sale cada variable aleatoria. Con tantos datos "
            "ninguna distribución pasa Kolmogorov-Smirnov para la demora entre generaciones; la gamma es la que más se acerca, "
            "y la mezcla de dos canales entra en la sensibilidad. A la derecha, la evaluación a priori: una fila M/M/1 decía que "
            "el segundo moderador lleva la latencia al piso y el tercero no agrega nada, y la simulación dio eso. El segundo "
@@ -536,7 +536,7 @@ caja(sl, 8.8, 1.6, 3.93, 4.9, [
 
 # S5. N y longitud de corrida (era A10 del anexo)
 sl = diapo("N y longitud de corrida: 73 meses por alternativa, con un error admitido de medio sueldo de moderador",
-           "Presenta: Ian (unos 50 segundos). Cada réplica es un mes, después de dos días de calentamiento que se "
+           "Presenta: Justo (unos 50 segundos). Cada réplica es un mes, después de dos días de calentamiento que se "
            "descartan porque la corrida arranca vacía. N se calculó con la diferencia apareada de costo entre finalistas de la ronda 1, y se tomó el par más exigente. "
            "Las diferencias contra hoy no se usaron: con un moderador la cola se desborda en algunos meses y habría pedido "
            "unas 400 réplicas, y contra hoy las diferencias son de cientos de miles, mucho más que el error admitido.",
