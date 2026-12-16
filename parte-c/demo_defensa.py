@@ -72,7 +72,7 @@ if args.dias != 30:
 
 os.makedirs("resultados/demo", exist_ok=True)
 fig, ax = plt.subplots(figsize=(11, 3.6))
-for n, color in (("hoy", "#F07030"), ("recomendada", "#2A7BE4")):
+for n, color in (("hoy", "#E5484D"), ("recomendada", "#0B8F82")):
     cola = res[n][1]
     ax.plot(np.arange(len(cola)) / 24, cola, color=color, lw=1.6, label=f"{n}: cola máxima {np.max(cola):,.0f}".replace(",", "."))
 ax.set_xlabel("Días del período medido"); ax.set_ylabel("Ítems en la cola"); ax.legend(frameon=False)

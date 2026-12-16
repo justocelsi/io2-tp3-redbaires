@@ -2,7 +2,7 @@
 
 Uso, desde parte-c/, con un Python que tenga python-pptx y Pillow:
     python defensa/armar_presentacion.py <plantilla.pptx>
-La plantilla es «Template-Estructura Defensa Simulacion.pptx» del campus. Sale defensa/26C2-G05-Defensa-RedBaires.pptx.
+La plantilla es «Template-Estructura Defensa Simulacion.pptx» del campus. Sale defensa/26C2-G05-Respaldo-Preguntas.pptx (no se presenta: es el respaldo para las preguntas).
 Los números salen de correcciones-final.md, del informe del TP3C y de resultados/final/*.csv.
 
 Orden (9/12/2026, anuncio de la cátedra: «como una presentación de caso de negocio: ¡Resumen ejecutivo! Y luego el
@@ -22,7 +22,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 PC = os.path.dirname(AQUI)                                   # parte-c/
 TM = os.path.expanduser("~/code/taskmaster/facultad/11.87-investigacion-operaciones-ii")
 PLANTILLA = sys.argv[1] if len(sys.argv) > 1 else os.path.join(TM, "Template-Estructura Defensa Simulacion.pptx")
-SALIDA = os.path.join(AQUI, "26C2-G05-Defensa-RedBaires.pptx")
+SALIDA = os.path.join(AQUI, "26C2-G05-Respaldo-Preguntas.pptx")
 
 NAVY, AZUL, NARANJA, ROJO = RGBColor(0x1F, 0x2A, 0x44), RGBColor(0x2A, 0x7B, 0xE4), RGBColor(0xE0, 0x62, 0x20), RGBColor(0xB5, 0x40, 0x3A)
 GRIS, TINTE, BLANCO, VERDE = RGBColor(0x5B, 0x64, 0x72), RGBColor(0xEE, 0xF3, 0xFB), RGBColor(0xFF, 0xFF, 0xFF), RGBColor(0x2E, 0x7D, 0x4F)
