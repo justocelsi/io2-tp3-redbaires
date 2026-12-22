@@ -8,10 +8,11 @@ import json, sys, os, time
 import multiprocessing as mp
 import numpy as np, pandas as pd
 
-for celda in json.load(open("simulador.ipynb"))["cells"]:
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+for celda in json.load(open("simulador.ipynb", encoding="utf-8"))["cells"]:
     if "modelo" in celda["metadata"].get("tags", []):
         exec("".join(celda["source"]), globals())
-for celda in json.load(open("experimentos.ipynb"))["cells"]:
+for celda in json.load(open("experimentos.ipynb", encoding="utf-8"))["cells"]:
     src = "".join(celda["source"])
     if celda["cell_type"] == "code" and "def correr_ronda" in src:
         exec(src, globals())                       # ALTERNATIVAS, SEMILLAS, replica y correr_ronda; no corre nada

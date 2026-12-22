@@ -13,7 +13,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-for celda in json.load(open("simulador.ipynb"))["cells"]:
+for celda in json.load(open("simulador.ipynb", encoding="utf-8"))["cells"]:
     if "modelo" in celda["metadata"].get("tags", []):
         exec("".join(celda["source"]), globals())
 

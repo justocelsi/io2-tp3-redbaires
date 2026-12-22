@@ -20,7 +20,8 @@ archivos = {
     "datos/parametros_y_costos.csv": REPO / "datos" / "parametros_y_costos.csv",
 }
 for nombre in ["simulador.ipynb", "experimentos.ipynb", "correcciones_final.py", "analisis_final.py",
-               "analisis_ronda2.py", "cuentas_grandes.py", "demo_defensa.py"]:
+               "analisis_ronda2.py", "cuentas_grandes.py", "demo_defensa.py",
+               "sensibilidad.py", "analisis_sensibilidad.py"]:
     archivos[f"simulador/{nombre}"] = C / nombre
 for csv in sorted((C / "resultados").rglob("*.csv")):
     archivos[f"simulador/{csv.relative_to(C)}"] = csv

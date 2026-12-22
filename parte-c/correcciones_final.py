@@ -11,7 +11,7 @@ import json, os, sys, time
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, pandas as pd
 
-for celda in json.load(open("simulador.ipynb"))["cells"]:
+for celda in json.load(open("simulador.ipynb", encoding="utf-8"))["cells"]:
     if "modelo" in celda["metadata"].get("tags", []):
         exec("".join(celda["source"]), globals())
 
@@ -50,7 +50,7 @@ def replica(a):
     return dict(alternativa=nombre, semilla=semilla, escala=Pe["escala"], **kpis(r), control=ok, segundos=time.time() - t0)
 
 def log(carpeta, texto):
-    with open(carpeta + ".log", "a") as f:
+    with open(carpeta + ".log", "a", encoding="utf-8") as f:
         f.write(time.strftime("%Y-%m-%d %H:%M:%S ") + texto + "\n")
 
 def correr(carpeta, alternativas, semillas, procesos, previo=None):

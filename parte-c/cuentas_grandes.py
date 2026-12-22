@@ -2,7 +2,7 @@
 import json, os, sys, time
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, pandas as pd
-celdas = json.load(open("simulador.ipynb"))["cells"]
+celdas = json.load(open("simulador.ipynb", encoding="utf-8"))["cells"]
 viejo = '        self.VR["nocivas" if pub["nociva"] else "legitimas"] += impresiones\n'
 viejo2 = '            self.VR["friccion_legit"] += P["C"]["perdida_friccion"] * impresiones\n'
 hechos = 0
